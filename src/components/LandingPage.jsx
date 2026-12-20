@@ -57,11 +57,6 @@ export default function LandingPage({ onStartQuiz }) {
       <section id="beranda" className="relative mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-16">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <div className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-purple-200/80 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#5B3FE6] shadow-xs">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Kuis Gaya Belajar</span>
-            </div>
-
             <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-zinc-900 sm:text-5xl">
               Kenali Cara Belajarmu,{' '}
               <span className="relative inline-block text-[#5B3FE6]">
@@ -104,14 +99,13 @@ export default function LandingPage({ onStartQuiz }) {
           </div>
 
           <div className="flex justify-center lg:col-span-4">
-            <div className="relative flex h-72 w-72 items-center justify-center sm:h-80 sm:w-80">
-              <div className="absolute inset-2 rounded-[44%_56%_62%_38%/48%_40%_60%_52%] bg-gradient-to-br from-[#DCD4FF] to-[#EFEAFF]" />
+            <div className="relative flex h-96 w-80 items-center justify-center sm:h-[440px] sm:w-96 lg:h-[500px] lg:w-[400px]">
               {!imgError ? (
                 <img
                   src="/images/hero-student.png"
                   alt="Siswa BelajarPas"
                   onError={() => setImgError(true)}
-                  className="relative z-10 h-full w-full rounded-3xl object-contain object-bottom drop-shadow-md"
+                  className="relative z-10 h-full w-full object-contain object-bottom"
                 />
               ) : (
                 <div className="relative z-10 flex flex-col items-center justify-center px-6 text-center">

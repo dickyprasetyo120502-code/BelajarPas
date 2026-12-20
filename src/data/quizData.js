@@ -173,9 +173,9 @@ export const LEARNING_STYLES = {
   visual: {
     id: 'visual',
     name: 'Visual',
-    tagline: 'Belajar paling efektif lewat gambar, pola, dan tata letak yang terstruktur.',
+    tagline: 'Otakmu kayak layar bioskop—sekali lihat gambar atau skema, langsung nempel!',
     description:
-      'Kamu cenderung lebih mudah menangkap dan mengingat informasi ketika disajikan dalam bentuk visual—seperti diagram, grafik, peta konsep, warna, atau video. Otakmu memproses hubungan antaride dengan cepat saat kamu bisa melihat gambaran besarnya secara langsung.',
+      'Kamu tipe yang gampang banget paham kalau materinya punya visualisasi jelas—entah itu mind map, diagram, warna-warni stabilo, atau video animasi. Disuruh baca teks panjang tanpa gambar? Rasanya kayak baca syarat & ketentuan aplikasi!',
     strengths: [
       'Cepat memahami pola, grafik, dan informasi yang tersusun rapi.',
       'Memiliki ingatan visual yang kuat terhadap letak catatan atau ilustrasi.',
@@ -195,9 +195,9 @@ export const LEARNING_STYLES = {
   auditori: {
     id: 'auditori',
     name: 'Auditori',
-    tagline: 'Menyerap materi lebih tajam lewat suara, diskusi, dan penjelasan lisan.',
+    tagline: 'Telingamu adalah radar ilmu—dengar sekali, langsung nyantol di kepala!',
     description:
-      'Kamu belajar paling baik ketika mendengar dan berbicara. Penjelasan lisan, diskusi kelompok, tanya jawab, hingga membaca materi dengan suara pelan membantu otakmu mengolah informasi lebih dalam dibanding sekadar membaca teks secara diam.',
+      'Kamu paling jago menyerap materi lewat suara, diskusi seru, atau penjelasan lisan. Kadang kamu lebih ingat nada bicara dosen atau obrolan teman saat belajar bareng daripada isi buku paketnya sendiri. Ngomong sendiri pas ngulang materi? Itu jurus andalanmu!',
     strengths: [
       'Peka terhadap intonasi, alur cerita, dan detail dari penjelasan lisan.',
       'Mudah mengingat materi setelah mendiskusikannya bersama teman.',
@@ -217,9 +217,9 @@ export const LEARNING_STYLES = {
   kinestetik: {
     id: 'kinestetik',
     name: 'Kinestetik',
-    tagline: 'Paling cepat paham saat langsung praktik, mencoba, dan terlibat aktif.',
+    tagline: 'Teori doang bikin ngantuk—kamu tim "langsung gas praktik" biar paham!',
     description:
-      'Kamu memahami sesuatu dengan optimal melalui pengalaman langsung dan gerakan. Duduk pasif terlalu lama justru membuatmu cepat bosan; kamu butuh menyentuh, mencoba latihan soal, membuat proyek, atau mengaitkan teori dengan situasi nyata.',
+      'Kamu paling cepat nangkap materi kalau langsung nyoba, ngerjain latihan soal, atau bikin proyek nyata. Disuruh duduk diam dengerin ceramah berjam-jam? Baru 10 menit aja rasanya pengen gerak. Buatmu, belajar itu paling asyik sambil beraksi!',
     strengths: [
       'Cepat menguasai keterampilan praktis melalui uji coba langsung.',
       'Tidak takut mencoba soal menantang atau proyek berbasis eksperimen.',

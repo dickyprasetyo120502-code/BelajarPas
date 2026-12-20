@@ -11,7 +11,6 @@ import {
   RotateCcw,
   Star,
 } from 'lucide-react';
-import { useState } from 'react';
 import { LEARNING_STYLES } from '../data/quizData';
 
 const STYLE_ICONS = {

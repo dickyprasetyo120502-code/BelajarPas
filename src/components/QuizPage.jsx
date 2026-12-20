@@ -1,9 +1,21 @@
 import { Activity, ArrowLeft, ArrowRight, Check, Headphones, Image } from 'lucide-react';
 
-const OPTION_ICONS = {
-  visual: Image,
-  auditori: Headphones,
-  kinestetik: Activity,
+const OPTION_STYLES = {
+  visual: {
+    icon: Image,
+    bg: 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-md shadow-indigo-500/20',
+    softBg: 'bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100',
+  },
+  auditori: {
+    icon: Headphones,
+    bg: 'bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-md shadow-teal-500/20',
+    softBg: 'bg-teal-50 text-teal-600 ring-1 ring-teal-100',
+  },
+  kinestetik: {
+    icon: Activity,
+    bg: 'bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/20',
+    softBg: 'bg-amber-50 text-amber-600 ring-1 ring-amber-100',
+  },
 };
 
 export default function QuizPage({
@@ -43,7 +55,8 @@ export default function QuizPage({
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {currentQuestion.options.map((option) => {
             const isSelected = selectedStyle === option.style;
-            const Icon = OPTION_ICONS[option.style] || Image;
+            const styleCfg = OPTION_STYLES[option.style] || OPTION_STYLES.visual;
+            const Icon = styleCfg.icon;
             return (
               <button
                 key={option.id}
@@ -62,13 +75,11 @@ export default function QuizPage({
                 )}
 
                 <div
-                  className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl transition-colors ${
-                    isSelected
-                      ? 'bg-[#5B3FE6] text-white'
-                      : 'bg-[#F0EDFF] text-[#5B3FE6]'
+                  className={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl transition-all ${
+                    isSelected ? styleCfg.bg : styleCfg.softBg
                   }`}
                 >
-                  <Icon className="h-6 w-6" />
+                  <Icon className="h-7 w-7" />
                 </div>
 
                 <span
