@@ -54,10 +54,10 @@ export default function LandingPage({ onStartQuiz }) {
       <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-purple-200/40 blur-3xl" />
       <div className="pointer-events-none absolute top-40 -right-24 h-80 w-80 rounded-full bg-indigo-200/35 blur-3xl" />
 
-      <section id="beranda" className="relative mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-zinc-900 sm:text-5xl">
+      <section id="beranda" className="relative mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-14 sm:pb-16">
+        <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="text-center lg:col-span-5 lg:text-left">
+            <h1 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-zinc-900 sm:text-5xl">
               Kenali Cara Belajarmu,{' '}
               <span className="relative inline-block text-[#5B3FE6]">
                 Temukan Potensimu.
@@ -70,18 +70,18 @@ export default function LandingPage({ onStartQuiz }) {
               secara visual, auditori, atau kinestetik!
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
               <button
                 type="button"
                 onClick={onStartQuiz}
-                className="inline-flex items-center gap-2 rounded-full bg-[#5B3FE6] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-purple-500/20 transition-all hover:bg-[#4C32CC] active:scale-[0.98]"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#5B3FE6] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-purple-500/20 transition-all hover:bg-[#4C32CC] active:scale-[0.98] sm:w-auto"
               >
                 <span>Mulai Kuis</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-5 flex items-center justify-center gap-3 lg:justify-start">
               <div className="flex -space-x-2">
                 {['bg-indigo-200', 'bg-purple-200', 'bg-amber-200', 'bg-teal-200'].map((bg, i) => (
                   <span
@@ -99,7 +99,7 @@ export default function LandingPage({ onStartQuiz }) {
           </div>
 
           <div className="flex justify-center lg:col-span-4">
-            <div className="relative flex h-96 w-80 items-center justify-center sm:h-[440px] sm:w-96 lg:h-[500px] lg:w-[400px]">
+            <div className="relative flex h-72 w-60 items-center justify-center sm:h-[440px] sm:w-96 lg:h-[500px] lg:w-[400px]">
               {!imgError ? (
                 <img
                   src="/images/hero-student.png"
@@ -149,21 +149,23 @@ export default function LandingPage({ onStartQuiz }) {
           Tiga Gaya Belajar Utama
         </h2>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4">
           {STYLE_CARDS.map((card) => {
             const Icon = card.icon;
             return (
               <div
                 key={card.title}
-                className="rounded-2xl border border-purple-100 bg-white p-6 text-center shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md"
+                className="flex items-center gap-4 rounded-2xl border border-purple-100 bg-white p-4 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md sm:flex-col sm:justify-center sm:p-6 sm:text-center"
               >
-                <div className="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0EDFF] text-[#5B3FE6]">
-                  <Icon className="h-6 w-6" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F0EDFF] text-[#5B3FE6] sm:mb-2 sm:h-14 sm:w-14">
+                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
                 </div>
-                <h3 className="text-base font-bold text-zinc-900">{card.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 sm:text-sm">
-                  {card.description}
-                </p>
+                <div>
+                  <h3 className="text-sm font-bold text-zinc-900 sm:text-base">{card.title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-600 sm:mt-1.5 sm:text-sm">
+                    {card.description}
+                  </p>
+                </div>
               </div>
             );
           })}
@@ -178,10 +180,10 @@ export default function LandingPage({ onStartQuiz }) {
                 <Lightbulb className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-bold text-zinc-900">
+                <p className="text-sm leading-snug font-bold text-zinc-900">
                   Yuk, mulai sekarang dan kenali gaya belajarmu!
                 </p>
-                <p className="text-xs text-zinc-500">
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
                   Cukup 8 pertanyaan singkat untuk hasil yang langsung bisa dipraktikkan.
                 </p>
               </div>
@@ -199,16 +201,18 @@ export default function LandingPage({ onStartQuiz }) {
         </div>
       </section>
 
-      <footer className="border-t border-purple-100 bg-white/80 py-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6">
-          <div className="flex items-center gap-2">
-            <img
-              src="/images/logo.png"
-              alt="Logo BelajarPas"
-              className="h-6 w-6 rounded-md object-contain"
-            />
-            <span className="font-bold text-zinc-800">BelajarPas</span>
-            <span className="text-zinc-300">|</span>
+      <footer className="border-t border-purple-100 bg-white/80 py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-center text-xs text-zinc-500 sm:flex-row sm:px-6 sm:text-left">
+          <div className="flex flex-col items-center gap-1.5 sm:flex-row sm:gap-2">
+            <div className="flex items-center gap-2">
+              <img
+                src="/images/logo.png"
+                alt="Logo BelajarPas"
+                className="h-6 w-6 rounded-md object-contain"
+              />
+              <span className="font-bold text-zinc-800">BelajarPas</span>
+            </div>
+            <span className="hidden text-zinc-300 sm:inline">|</span>
             <span>Belajar lebih efektif, raih masa depan lebih baik.</span>
           </div>
           <p>© {new Date().getFullYear()} BelajarPas</p>

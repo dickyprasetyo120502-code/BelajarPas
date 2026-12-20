@@ -52,7 +52,7 @@ export default function QuizPage({
           {currentQuestion.question}
         </h2>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:grid-cols-3 sm:gap-4">
           {currentQuestion.options.map((option) => {
             const isSelected = selectedStyle === option.style;
             const styleCfg = OPTION_STYLES[option.style] || OPTION_STYLES.visual;
@@ -62,7 +62,7 @@ export default function QuizPage({
                 key={option.id}
                 type="button"
                 onClick={() => onSelectAnswer(currentQuestion.id, option.style)}
-                className={`relative flex flex-col items-center justify-center rounded-2xl border p-6 text-center transition-all ${
+                className={`relative flex cursor-pointer items-center gap-4 rounded-2xl border p-4 text-left transition-all sm:flex-col sm:justify-center sm:p-6 sm:text-center ${
                   isSelected
                     ? 'border-[#5B3FE6] bg-white ring-2 ring-[#5B3FE6]/20 shadow-md'
                     : 'border-purple-100 bg-white hover:-translate-y-0.5 hover:border-purple-300 hover:shadow-sm'
@@ -75,15 +75,15 @@ export default function QuizPage({
                 )}
 
                 <div
-                  className={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl transition-all ${
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-all sm:mb-2 sm:h-14 sm:w-14 ${
                     isSelected ? styleCfg.bg : styleCfg.softBg
                   }`}
                 >
-                  <Icon className="h-7 w-7" />
+                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
                 </div>
 
                 <span
-                  className={`text-sm leading-relaxed ${
+                  className={`pr-6 text-sm leading-relaxed sm:pr-0 ${
                     isSelected ? 'font-semibold text-zinc-900' : 'font-medium text-zinc-700'
                   }`}
                 >

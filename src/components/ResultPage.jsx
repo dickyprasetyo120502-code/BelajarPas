@@ -44,7 +44,7 @@ export default function ResultPage({ user, result, onRetake, onGoHome }) {
               )}
             </div>
 
-            <div className="text-center sm:col-span-8 sm:text-left">
+            <div className="text-left sm:col-span-8">
               <h1 className="text-2xl font-extrabold text-zinc-900 sm:text-3xl">
                 Halo, {user.name}!
               </h1>
@@ -57,7 +57,11 @@ export default function ResultPage({ user, result, onRetake, onGoHome }) {
                 <span className="text-xl font-extrabold text-[#5B3FE6]">{styleInfo.name}</span>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-zinc-600">
+              <p className="mt-4 text-sm font-semibold text-pretty text-zinc-800 sm:text-base">
+                {styleInfo.tagline}
+              </p>
+
+              <p className="mt-2 text-sm leading-relaxed text-pretty text-zinc-600">
                 {styleInfo.description}
               </p>
             </div>
