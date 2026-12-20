@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Activity,
   BookOpen,
@@ -10,6 +11,7 @@ import {
   RotateCcw,
   Star,
 } from 'lucide-react';
+import { useState } from 'react';
 import { LEARNING_STYLES } from '../data/quizData';
 
 const STYLE_ICONS = {
@@ -19,6 +21,7 @@ const STYLE_ICONS = {
 };
 
 export default function ResultPage({ user, result, onRetake, onGoHome }) {
+  const [imgError, setImgError] = useState(false);
   const styleInfo = LEARNING_STYLES[result.primaryStyle];
   const StyleIcon = STYLE_ICONS[result.primaryStyle] || Eye;
 
@@ -28,9 +31,18 @@ export default function ResultPage({ user, result, onRetake, onGoHome }) {
         <div className="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm sm:p-8">
           <div className="grid items-center gap-6 sm:grid-cols-12">
             <div className="flex justify-center sm:col-span-4">
-              <div className="flex h-36 w-36 items-center justify-center rounded-3xl bg-[#F0EDFF] text-[#5B3FE6]">
-                <BookOpen className="h-16 w-16" />
-              </div>
+              {!imgError ? (
+                <img
+                  src="/images/result-books.png"
+                  alt="Ilustrasi buku dan kacamata"
+                  onError={() => setImgError(true)}
+                  className="h-40 w-40 object-contain"
+                />
+              ) : (
+                <div className="flex h-36 w-36 items-center justify-center rounded-3xl bg-[#F0EDFF] text-[#5B3FE6]">
+                  <BookOpen className="h-16 w-16" />
+                </div>
+              )}
             </div>
 
             <div className="text-center sm:col-span-8 sm:text-left">

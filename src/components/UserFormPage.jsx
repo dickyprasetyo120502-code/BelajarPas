@@ -7,6 +7,7 @@ export default function UserFormPage({ initialData, onSubmit, onBackToQuiz }) {
   const [name, setName] = useState(initialData?.name || '');
   const [email, setEmail] = useState(initialData?.email || '');
   const [errors, setErrors] = useState({});
+  const [imgError, setImgError] = useState(false);
 
   const validate = () => {
     const nextErrors = {};
@@ -36,9 +37,18 @@ export default function UserFormPage({ initialData, onSubmit, onBackToQuiz }) {
   return (
     <section className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-lg flex-col items-center justify-center px-4 py-10 sm:px-6">
       <div className="animate-fade-slide w-full rounded-3xl border border-purple-100 bg-white p-7 text-center shadow-sm sm:p-9">
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F0EDFF] text-[#5B3FE6]">
-          <Mail className="h-8 w-8" />
-        </div>
+        {!imgError ? (
+          <img
+            src="/images/form-envelope.png"
+            alt="Ilustrasi amplop"
+            onError={() => setImgError(true)}
+            className="mx-auto mb-5 h-24 w-24 object-contain"
+          />
+        ) : (
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F0EDFF] text-[#5B3FE6]">
+            <Mail className="h-8 w-8" />
+          </div>
+        )}
 
         <h2 className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
           Sebelum melihat hasil, isi data berikut dulu, ya!

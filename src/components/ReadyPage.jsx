@@ -1,15 +1,27 @@
+import { useState } from 'react';
 import { ArrowRight, ClipboardCheck, Clock } from 'lucide-react';
 
 export default function ReadyPage({ onStartNow, onGoHome }) {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <section className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-xl flex-col items-center justify-center px-4 py-12 text-center sm:px-6">
       <div className="animate-fade-slide w-full rounded-3xl border border-purple-100 bg-white p-8 shadow-sm sm:p-10">
-        <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-3xl bg-[#F0EDFF] text-[#5B3FE6]">
-          <ClipboardCheck className="h-12 w-12" />
-          <span className="absolute -right-2 -bottom-2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-amber-100 text-amber-600 shadow-xs">
-            <Clock className="h-4.5 w-4.5" />
-          </span>
-        </div>
+        {!imgError ? (
+          <img
+            src="/images/ready-clipboard.png"
+            alt="Ilustrasi siap mulai kuis"
+            onError={() => setImgError(true)}
+            className="mx-auto mb-6 h-32 w-32 object-contain"
+          />
+        ) : (
+          <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-3xl bg-[#F0EDFF] text-[#5B3FE6]">
+            <ClipboardCheck className="h-12 w-12" />
+            <span className="absolute -right-2 -bottom-2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-amber-100 text-amber-600 shadow-xs">
+              <Clock className="h-4.5 w-4.5" />
+            </span>
+          </div>
+        )}
 
         <h1 className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
           Siap untuk mulai kuis?
