@@ -1,94 +1,83 @@
-import { CheckCircle2, Info, Lightbulb, RotateCcw, Sparkles } from 'lucide-react';
+import {
+  Activity,
+  BookOpen,
+  CheckCircle2,
+  Eye,
+  Headphones,
+  Home,
+  Info,
+  Lightbulb,
+  RotateCcw,
+  Star,
+} from 'lucide-react';
 import { LEARNING_STYLES } from '../data/quizData';
 
-const STYLE_ORDER = ['visual', 'auditori', 'kinestetik'];
+const STYLE_ICONS = {
+  visual: Eye,
+  auditori: Headphones,
+  kinestetik: Activity,
+};
 
-export default function ResultPage({ user, result, onRetake }) {
+export default function ResultPage({ user, result, onRetake, onGoHome }) {
   const styleInfo = LEARNING_STYLES[result.primaryStyle];
+  const StyleIcon = STYLE_ICONS[result.primaryStyle] || Eye;
 
   return (
-    <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+    <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <div className="animate-fade-slide space-y-6">
-        <div className="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-xs sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-medium text-zinc-500">
-              Hai, <span className="font-semibold text-zinc-900">{user.name}</span>
-            </p>
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${styleInfo.badgeClass}`}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              Kecenderungan Utama
-            </span>
-          </div>
+        <div className="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm sm:p-8">
+          <div className="grid items-center gap-6 sm:grid-cols-12">
+            <div className="flex justify-center sm:col-span-4">
+              <div className="flex h-36 w-36 items-center justify-center rounded-3xl bg-[#F0EDFF] text-[#5B3FE6]">
+                <BookOpen className="h-16 w-16" />
+              </div>
+            </div>
 
-          <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">
-            Gaya Belajarmu: <span className={styleInfo.accentText}>{styleInfo.name}</span>
-          </h1>
-          <p className="mt-2 text-base font-medium text-zinc-700">{styleInfo.tagline}</p>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
-            {styleInfo.description}
-          </p>
+            <div className="text-center sm:col-span-8 sm:text-left">
+              <h1 className="text-2xl font-extrabold text-zinc-900 sm:text-3xl">
+                Halo, {user.name}!
+              </h1>
+              <p className="mt-1 text-sm font-medium text-zinc-600">
+                Hasil Gaya Belajarmu adalah:
+              </p>
 
-          <div className="mt-7 rounded-xl border border-zinc-100 bg-[#FAF9F6] p-4 sm:p-5">
-            <h2 className="text-xs font-bold tracking-wider text-zinc-500 uppercase">
-              Distribusi Jawabanmu
-            </h2>
-            <div className="mt-3 space-y-3">
-              {STYLE_ORDER.map((key) => {
-                const item = LEARNING_STYLES[key];
-                const score = result.scores[key] || 0;
-                const percent = result.total > 0 ? Math.round((score / result.total) * 100) : 0;
-                return (
-                  <div key={key}>
-                    <div className="mb-1 flex items-center justify-between text-xs font-semibold">
-                      <span className="text-zinc-800">{item.name}</span>
-                      <span className="text-zinc-500">
-                        {score} dari {result.total} ({percent}%)
-                      </span>
-                    </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-200">
-                      <div
-                        className={`h-full rounded-full ${item.accentBg} transition-all duration-500`}
-                        style={{ width: `${percent}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
+              <div className="mt-3 inline-flex items-center gap-3 rounded-full bg-[#F0EDFF] px-6 py-2.5">
+                <StyleIcon className="h-6 w-6 text-[#5B3FE6]" />
+                <span className="text-xl font-extrabold text-[#5B3FE6]">{styleInfo.name}</span>
+              </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-zinc-600">
+                {styleInfo.description}
+              </p>
             </div>
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div className="rounded-2xl border border-zinc-200/90 bg-white p-6">
-            <div className="mb-4 flex items-center gap-2.5">
-              <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${styleInfo.accentSoft}`}>
-                <CheckCircle2 className={`h-5 w-5 ${styleInfo.accentText}`} />
-              </span>
-              <h2 className="text-lg font-bold text-zinc-900">Kelebihanmu</h2>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="rounded-2xl border border-emerald-100 bg-[#F2FBF5] p-6">
+            <div className="mb-4 flex items-center gap-2">
+              <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
+              <h2 className="text-base font-bold text-zinc-900">Kelebihanmu</h2>
             </div>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5">
               {styleInfo.strengths.map((strength, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-600">
-                  <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${styleInfo.accentBg}`} />
+                <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-700">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <span>{strength}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-zinc-200/90 bg-white p-6">
-            <div className="mb-4 flex items-center gap-2.5">
-              <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${styleInfo.accentSoft}`}>
-                <Lightbulb className={`h-5 w-5 ${styleInfo.accentText}`} />
-              </span>
-              <h2 className="text-lg font-bold text-zinc-900">Tips Belajar yang Sesuai</h2>
+          <div className="rounded-2xl border border-amber-100 bg-[#FFF8F1] p-6">
+            <div className="mb-4 flex items-center gap-2">
+              <Lightbulb className="h-5 w-5 text-amber-500" />
+              <h2 className="text-base font-bold text-zinc-900">Tips Belajar</h2>
             </div>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5">
               {styleInfo.tips.map((tip, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-600">
-                  <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${styleInfo.accentBg}`} />
+                <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-700">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                   <span>{tip}</span>
                 </li>
               ))}
@@ -96,24 +85,29 @@ export default function ResultPage({ user, result, onRetake }) {
           </div>
         </div>
 
-        <div className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3.5 text-xs leading-relaxed text-zinc-600">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
-          <p>
-            Hasil ini hanya merupakan gambaran kecenderungan gaya belajar berdasarkan jawabanmu, bukan
-            diagnosis atau penilaian ilmiah. Kamu tetap bisa menggabungkan berbagai metode belajar
-            sesuai kebutuhan materi.
-          </p>
-        </div>
-
-        <div className="flex justify-center pt-2">
+        <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
           <button
             type="button"
             onClick={onRetake}
-            className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-zinc-800 active:scale-[0.99]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#5B3FE6] px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#4C32CC] sm:w-auto"
           >
-            <RotateCcw className="h-4 w-4" />
             <span>Ulangi Kuis</span>
+            <RotateCcw className="h-4 w-4" />
           </button>
+
+          <button
+            type="button"
+            onClick={onGoHome}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-purple-200 bg-white px-7 py-3 text-sm font-semibold text-zinc-700 transition-colors hover:bg-purple-50 sm:w-auto"
+          >
+            <span>Kembali ke Beranda</span>
+            <Home className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="flex items-center justify-center gap-2 text-center text-xs text-zinc-500">
+          <Info className="h-3.5 w-3.5 shrink-0 text-[#5B3FE6]" />
+          <p>Hasil ini hanya gambaran kecenderungan belajar, bukan penilaian ilmiah.</p>
         </div>
       </div>
     </section>
