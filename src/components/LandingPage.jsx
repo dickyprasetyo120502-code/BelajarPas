@@ -202,9 +202,11 @@ export default function LandingPage({ onStartQuiz }) {
       <footer className="border-t border-purple-100 bg-white/80 py-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B3FE6] text-white">
-              <GraduationCap className="h-3.5 w-3.5" />
-            </span>
+            <img
+              src="/images/logo.png"
+              alt="Logo BelajarPas"
+              className="h-6 w-6 rounded-md object-contain"
+            />
             <span className="font-bold text-zinc-800">BelajarPas</span>
             <span className="text-zinc-300">|</span>
             <span>Belajar lebih efektif, raih masa depan lebih baik.</span>

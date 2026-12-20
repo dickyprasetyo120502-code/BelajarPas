@@ -33,7 +33,7 @@ export default function ReadyPage({ onStartNow, onGoHome }) {
         <div className="mx-auto mt-6 inline-flex items-center gap-2.5 rounded-2xl border border-purple-100 bg-[#F7F6FC] px-5 py-3 text-sm font-medium text-zinc-700">
           <Clock className="h-4.5 w-4.5 text-[#5B3FE6]" />
           <span>
-            Estimasi waktu pengerjaan <strong className="text-zinc-900">± 5–7 menit</strong>
+            Estimasi waktu penglogoerjaan <strong className="text-zinc-900">± 5–7 menit</strong>
           </span>
         </div>
 
@@ -41,7 +41,7 @@ export default function ReadyPage({ onStartNow, onGoHome }) {
           <button
             type="button"
             onClick={onStartNow}
-            className="inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-full bg-[#5B3FE6] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-purple-500/20 transition-all hover:bg-[#4C32CC] active:scale-[0.98]"
+            className="inline-flex w-full max-w-xs cursor-pointer items-center justify-center gap-2 rounded-full bg-[#5B3FE6] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-purple-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4C32CC] hover:shadow-lg hover:shadow-purple-500/25 active:translate-y-0 active:scale-[0.98]"
           >
             <span>Mulai Sekarang</span>
             <ArrowRight className="h-4 w-4" />
@@ -50,7 +50,7 @@ export default function ReadyPage({ onStartNow, onGoHome }) {
           <button
             type="button"
             onClick={onGoHome}
-            className="mt-1 text-xs font-semibold text-zinc-500 underline-offset-4 transition-colors hover:text-[#5B3FE6] hover:underline"
+            className="mt-1 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-500 transition-colors hover:bg-purple-50 hover:text-[#5B3FE6]"
           >
             Kembali ke Beranda
           </button>

@@ -1,4 +1,4 @@
-import { GraduationCap, Home } from 'lucide-react';
+import { Home } from 'lucide-react';
 
 export default function Navbar({ step, currentIndex, totalQuestions, onGoHome, onStartQuiz }) {
   return (
@@ -7,11 +7,13 @@ export default function Navbar({ step, currentIndex, totalQuestions, onGoHome, o
         <button
           type="button"
           onClick={onGoHome}
-          className="group flex items-center gap-2.5 text-left focus:outline-none"
+          className="group flex cursor-pointer items-center gap-2.5 text-left focus:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5B3FE6] text-white shadow-xs transition-transform duration-200 group-hover:scale-105">
-            <GraduationCap className="h-5 w-5" />
-          </span>
+          <img
+            src="/images/logo.png"
+            alt="Logo BelajarPas"
+            className="h-9 w-9 rounded-xl object-contain transition-transform duration-200 group-hover:scale-105"
+          />
           <span className="text-lg font-bold tracking-tight text-zinc-900">
             Belajar<span className="text-[#5B3FE6]">Pas</span>
           </span>
